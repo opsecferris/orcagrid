@@ -74,7 +74,18 @@ class LlamaManager:
 
     def _model(self):
         c = self.config.get()
-        return find_file(self.assets_dir, c["model"]["file"])
+        p = find_file(self.assets_dir, c["model"]["file"])
+        if p:
+            return p
+        # tolerant fallback: repo builds sometimes rename files — prefer biggest non-drafter GGUF
+        hits = [q for q in glob.glob(os.path.join(self.assets_dir, "**", "*.gguf"), recursive=True)
+                if "MTP" not in os.path.basename(q).upper()]
+        if hits:
+            best = max(hits, key=os.path.getsize)
+            self.log(f"[llama] model '{c['model']['file']}' not found in assets — "
+                     f"using {os.path.basename(best)} ({os.path.getsize(best) / 1e9:.2f} GB) instead")
+            return best
+        return None
 
     def _draft(self):
         c = self.config.get()

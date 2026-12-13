@@ -37,8 +37,8 @@ if [ ! -x "$WORKDIR/bin/llama-server" ]; then
   echo "[local] fetching PrismML llama.cpp release (CUDA)..."
   mkdir -p "$WORKDIR/bin" /tmp/prism
   REL=$(curl -s https://api.github.com/repos/PrismML-Eng/llama.cpp/releases/latest)
-  ASSET=$(echo "$REL" | grep -o '"browser_download_url": *"[^"]*cuda12.8[^"]*linux[^"]*x64[^"]*\.tar\.gz"' | head -1 | cut -d'"' -f4)
-  [ -z "$ASSET" ] && ASSET=$(echo "$REL" | grep -o '"browser_download_url": *"[^"]*cuda12.4[^"]*linux[^"]*x64[^"]*\.tar\.gz"' | head -1 | cut -d'"' -f4)
+  ASSET=$(echo "$REL" | grep -oE '"browser_download_url":[[:space:]]*"[^"]*cuda[-.]12\.8[^"]*linux[^"]*x64[^"]*\.tar\.gz"' | head -1 | cut -d'"' -f4)
+  [ -z "$ASSET" ] && ASSET=$(echo "$REL" | grep -oE '"browser_download_url":[[:space:]]*"[^"]*cuda[-.]12\.4[^"]*linux[^"]*x64[^"]*\.tar\.gz"' | head -1 | cut -d'"' -f4)
   [ -z "$ASSET" ] && { echo "no linux CUDA tarball found — install llama-server yourself and put it in $WORKDIR/bin"; exit 1; }
   curl -L "$ASSET" -o /tmp/prism/llama.tgz && tar -xzf /tmp/prism/llama.tgz -C /tmp/prism
   find /tmp/prism -name llama-server -exec cp {} "$WORKDIR/bin/" \;

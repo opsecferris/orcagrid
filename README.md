@@ -68,8 +68,3 @@ docs/            SETUP.md, MODEL_GUIDE.md
 - Quota burns per **session wall-clock hour**, not per GPU → two GPUs cost the same as one. Idle-kill at 25 min is what makes ~15-20 productive GPU-hours/week out of the ~30 h/week quota.
 - EST decode: ~20-30 tok/s per T4 (~30-45 with MTP); prompt processing ~300-800 tok/s. Measure with `llama-bench` on first boot.
 - Batch (wake) kernels cap at ~9 h, interactive at ~12 h; supervisor checkpoints before any death.
-
-**Ethics/ToS guardrails:** security tooling on this node is for authorized targets only
-(your lab, CTF platforms, scoped engagements) — Kaggle forbids attacking third parties
-from their compute, and multiple accounts violate their ToS. Everything the agent does
-is audited to `audit.jsonl` and pushed to your workspace repo.
