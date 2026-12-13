@@ -1,0 +1,7 @@
+{
+  "name": "orcagrid-control-plane",
+  "version": "1.0.0",
+  "private": true,
+  "description": "orcagrid control plane: node registry, wake, config. Zero npm dependencies.",
+  "dependencies": {}
+}
